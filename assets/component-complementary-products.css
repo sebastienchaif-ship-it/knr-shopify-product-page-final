@@ -1,0 +1,256 @@
+aside.product__accordion.accordion {
+  margin-top: 4rem;
+  margin-bottom: 0;
+  border: none;
+}
+
+.complementary-products__container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+product-recommendations:not(.is-accordion) .complementary-products__container {
+  margin-top: 1.5rem;
+}
+
+.complementary-products__container > details[open] {
+  padding-bottom: 0;
+}
+
+.complementary-slider {
+  margin-top: 0;
+  gap: 0;
+}
+
+.complementary-slide {
+  --shadow-padding-sides: calc((var(--shadow-horizontal-offset) + var(--shadow-blur-radius)) * var(--shadow-visible));
+  --shadow-padding-sides-negative: calc(
+    (var(--shadow-horizontal-offset) * -1 + var(--shadow-blur-radius)) * var(--shadow-visible)
+  );
+}
+
+.complementary-slide > ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-mobile-vertical-spacing);
+}
+
+.complementary-slide.complementary-slide--standard > ul {
+  gap: 8px;
+}
+
+@media screen and (min-width: 750px) {
+  aside.product__accordion.accordion {
+    margin-bottom: 0;
+  }
+  .complementary-slide > ul {
+    gap: var(--grid-desktop-vertical-spacing);
+  }
+
+  .complementary-slide.complementary-slide--standard > ul {
+    gap: 8px;
+  }
+}
+
+.complementary-slide.grid__item {
+  width: 100%;
+  padding-top: max(var(--focus-outline-padding), var(--shadow-padding-top));
+  padding-bottom: max(var(--focus-outline-padding), var(--shadow-padding-bottom));
+  padding-right: max(var(--focus-outline-padding), var(--shadow-padding-sides));
+  padding-left: max(var(--focus-outline-padding), var(--shadow-padding-sides-negative));
+}
+
+.complementary-slide .card-wrapper {
+  height: auto;
+}
+
+.complementary-products > .summary__title {
+  display: flex;
+  line-height: 1;
+  padding: 1.5rem 0;
+}
+
+.accordion + product-recommendations .accordion,
+product-recommendations.is-accordion + .accordion {
+  margin-top: 0;
+  border-top: none;
+}
+
+.complementary-products > .summary__title .icon-accordion {
+  fill: rgb(var(--color-foreground));
+  height: calc(var(--font-heading-scale) * 2rem);
+  margin-right: calc(var(--font-heading-scale) * 1rem);
+  width: calc(var(--font-heading-scale) * 2rem);
+}
+
+.complementary-products__container .card--card .card__content,
+.complementary-products__container .card--standard>.card__content .card__information {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 .4rem .9rem;
+}
+
+.complementary-products__container .card--horizontal .card__information .card-information {
+    width: auto;
+}
+
+.complementary-products__container .card--horizontal .card__information .card-information .price {
+  margin: 0;
+  padding: 0;
+  line-height: 1.6rem;
+}
+
+.complementary-products__container .card--horizontal .card__information .card-information .price .price__regular {
+  line-height: 1.6rem;
+  padding: 0;
+  margin: 0;
+  height: 1.6rem;
+}
+
+.complementary-products__container .card--horizontal .card__inner {
+  max-width: 100%;
+  --ratio-percent: 130.55% !important;
+}
+
+@media screen and (min-width: 750px) and (max-width: 1200px) {
+  .complementary-products__container .card--horizontal .card__inner {
+    max-width: 25%;
+  }
+}
+
+.complementary-slide .card--text .card__content {
+  grid-template-rows: minmax(0, 1fr) max-content auto;
+}
+
+.complementary-products__container .card--card.card--media > .card__content {
+  margin-top: 0;
+}
+
+.complementary-products-contains-quick-add .underline-links-hover:hover a {
+  text-decoration: initial;
+}
+
+.complementary-products-contains-quick-add .card__heading:hover a {
+  text-decoration: underline;
+}
+
+.complementary-products__container .card--card .card__inner .card__media {
+  border-radius: calc(var(--corner-radius) - var(--border-width) - var(--image-padding));
+}
+
+.complementary-products__container .card--horizontal .quick-add {
+  margin: 0;
+  max-width: 20rem;
+}
+
+.complementary-products__container .quick-add__submit {
+  padding: 1.5rem 0;
+  min-height: inherit;
+}
+
+.complementary-products__container .quick-add__submit .icon-plus {
+  width: 1.2rem;
+}
+
+.complementary-products__container .icon-wrap {
+  display: flex;
+}
+
+.complementary-products .sold-out-message:not(.hidden) + .icon-wrap {
+  display: none;
+}
+
+.complementary-products__container .quick-add__submit:not(.animate-arrow) .icon-wrap {
+  transition: transform var(--duration-short) ease;
+}
+
+.complementary-products__container .quick-add__submit:not(.animate-arrow):hover .icon-wrap {
+  transform: rotate(90deg);
+}
+
+.complementary-products__container .quick-add__submit:after,
+.complementary-products__container .quick-add__submit:hover:after {
+  box-shadow: none;
+}
+
+.complementary-products__container .card--horizontal .quick-add,
+.complementary-products__container .card__badge {
+  justify-self: var(--text-alignment);
+}
+
+.product--no-media .complementary-products__container .price {
+  text-align: var(--text-alignment);
+}
+
+@media screen and (min-width: 750px) {
+  .complementary-products__container .price--on-sale .price-item--regular {
+    font-size: 1.3rem;
+  }
+}
+
+.accordion .complementary-products__container summary {
+  padding-top: 0;
+}
+
+.complementary-products__container .summary__title {
+  padding-left: 0;
+}
+
+.complementary-products__container .summary__title .accordion__title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.24px;
+  line-height: 1.2rem;
+  min-height: initial;
+  max-width: fit-content;
+}
+
+.complementary-products__container .knr-product-accordion__icon {
+  transform: rotate(-90deg);
+  top: 0px;
+}
+
+.complementary-products__container .contains-card--product.complementary-slider {
+  padding-top: 2.4rem;
+}
+
+.complementary-products__container .product__accordion.accordion slideshow-component {
+    flex-direction: column;
+}
+
+.complementary-slider {
+    padding-top: 13px;
+}
+
+.complementary-slider .complementary-slide.grid__item {
+  padding: 5px 3px;
+}
+
+.complementary-slider .complementary-slide ul {
+  flex-direction: row;
+}
+
+.complementary-slider .complementary-slide ul li{
+  width: 100%;
+  max-width: 15.933rem;
+}
+
+.complementary-slider .complementary-slide ul li .product-card-wrapper .card {
+  --ratio-percent: 125.0% !important;
+  flex-direction: column;
+  gap: .8rem;
+  padding-bottom: 1.144rem;
+}
+
+.complementary-products__container .card--horizontal .card__information .card__heading.h5 {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4rem;
+  letter-spacing: -0.20px;
+  padding: 0;
+}

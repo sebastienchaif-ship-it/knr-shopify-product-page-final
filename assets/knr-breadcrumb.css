@@ -1,0 +1,31 @@
+.knr-breadcrumb {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.knr-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: -0.2px;
+  color: #B5A282;
+  line-height: 1.4rem;
+}
+
+.knr-breadcrumb__link {
+  color: #B5A282;
+  text-decoration: none;
+  opacity: 1;
+}
+
+.knr-breadcrumb__current {
+  font-weight: 600;
+}
+
+@media screen and (max-width: 749px) {
+  .knr-hide-mobile { display: none; }
+}
