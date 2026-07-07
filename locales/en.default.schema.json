@@ -339,6 +339,65 @@
         }
       }
     },
+    "knr_cart_drawer": {
+      "name": "Gamified cart drawer",
+      "settings": {
+        "enable_gamified_cart": {
+          "label": "Enable gamified cart drawer"
+        },
+        "header_rewards": {
+          "content": "Rewards configuration"
+        },
+        "free_shipping_threshold": {
+          "label": "Free shipping threshold (EUR)"
+        },
+        "samples_threshold": {
+          "label": "Samples threshold (EUR)"
+        },
+        "free_gift_threshold": {
+          "label": "Free gift threshold (EUR)"
+        },
+        "max_samples": {
+          "label": "Maximum number of samples"
+        },
+        "samples_collection": {
+          "label": "Samples collection"
+        },
+        "free_gift_product": {
+          "label": "Free gift product"
+        },
+        "header_messages": {
+          "content": "Dynamic messages"
+        },
+        "message_before_shipping": {
+          "label": "Message before free shipping"
+        },
+        "message_shipping_unlocked": {
+          "label": "Free shipping unlocked message"
+        },
+        "message_before_samples": {
+          "label": "Message before Samples unlocked"
+        },
+        "message_before_gift": {
+          "label": "Message before Free gift"
+        },
+        "message_gift_unlocked": {
+          "label": "Free gift message"
+        },
+        "message_all_rewards": {
+          "label": "All rewards message"
+        },
+        "header_buttons": {
+          "content": "Buttons"
+        },
+        "choose_samples_label": {
+          "label": "Choose button text"
+        },
+        "edit_samples_label": {
+          "label": "Edit button text"
+        }
+      }
+    },
     "layout": {
       "name": "Layout",
       "settings": {

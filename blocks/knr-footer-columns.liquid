@@ -176,6 +176,14 @@
     position: relative;
   }
 
+  .knr-footer-columns__menu-toggle:focus, .knr-footer-columns__menu-toggle:focus-visible, .knr-footer-columns__menu-toggle:active {
+    background: #fff;
+  }
+
+  .knr-footer-columns__menu-toggle .icon-caret {
+    display:none;
+  }
+
   @media screen and (max-width: 989px) {
     .knr-footer-columns__grid {
       grid-template-columns: repeat(2, 1fr);
@@ -193,7 +201,6 @@
       display: none;
       cursor: pointer;
     }
-
 
     .knr-footer-columns__menu-title {
       margin-bottom: 0;
@@ -283,6 +290,7 @@
           {% if menu != blank %}
             <button class="knr-footer-columns__menu-toggle" data-accordion="menu-{{ i }}" aria-expanded="false">
               <h3 class="knr-footer-columns__menu-title">{{ menu_title | default: menu.title }}</h3>
+              {{- 'icon-caret.svg' | inline_asset_content -}}
             </button>
             <ul class="knr-footer-columns__menu-list" data-accordion-content="menu-{{ i }}" hidden>
               {% for link in menu.links %}

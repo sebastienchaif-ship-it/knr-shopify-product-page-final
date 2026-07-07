@@ -1451,5 +1451,113 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "t:settings_schema.knr_cart_drawer.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "knr_enable_gamified_cart",
+        "label": "t:settings_schema.knr_cart_drawer.settings.enable_gamified_cart.label",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.knr_cart_drawer.settings.header_rewards.content"
+      },
+      {
+        "type": "number",
+        "id": "knr_free_shipping_threshold",
+        "label": "t:settings_schema.knr_cart_drawer.settings.free_shipping_threshold.label",
+        "default": 50
+      },
+      {
+        "type": "number",
+        "id": "knr_samples_threshold",
+        "label": "t:settings_schema.knr_cart_drawer.settings.samples_threshold.label",
+        "default": 75
+      },
+      {
+        "type": "number",
+        "id": "knr_free_gift_threshold",
+        "label": "t:settings_schema.knr_cart_drawer.settings.free_gift_threshold.label",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "knr_max_samples",
+        "label": "t:settings_schema.knr_cart_drawer.settings.max_samples.label",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "collection",
+        "id": "knr_samples_collection",
+        "label": "t:settings_schema.knr_cart_drawer.settings.samples_collection.label"
+      },
+      {
+        "type": "product",
+        "id": "knr_free_gift_product",
+        "label": "t:settings_schema.knr_cart_drawer.settings.free_gift_product.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.knr_cart_drawer.settings.header_messages.content"
+      },
+      {
+        "type": "text",
+        "id": "knr_message_before_shipping",
+        "label": "t:settings_schema.knr_cart_drawer.settings.message_before_shipping.label",
+        "default": "Plus que [amount] pour bénéficier de la livraison offerte."
+      },
+      {
+        "type": "text",
+        "id": "knr_message_shipping_unlocked",
+        "label": "t:settings_schema.knr_cart_drawer.settings.message_shipping_unlocked.label",
+        "default": "Félicitations, vous bénéficiez de la livraison offerte."
+      },
+      {
+        "type": "text",
+        "id": "knr_message_before_samples",
+        "label": "t:settings_schema.knr_cart_drawer.settings.message_before_samples.label",
+        "default": "Plus que [amount] pour obtenir vos échantillons gratuits."
+      },
+      {
+        "type": "text",
+        "id": "knr_message_before_gift",
+        "label": "t:settings_schema.knr_cart_drawer.settings.message_before_gift.label",
+        "default": "Plus que [amount] pour obtenir votre produit offert."
+      },
+      {
+        "type": "text",
+        "id": "knr_message_gift_unlocked",
+        "label": "t:settings_schema.knr_cart_drawer.settings.message_gift_unlocked.label",
+        "default": "Votre produit offert a été ajouté au panier."
+      },
+      {
+        "type": "text",
+        "id": "knr_message_all_rewards",
+        "label": "t:settings_schema.knr_cart_drawer.settings.message_all_rewards.label",
+        "default": "Bravo, vous bénéficiez de tous vos cadeaux !"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.knr_cart_drawer.settings.header_buttons.content"
+      },
+      {
+        "type": "text",
+        "id": "knr_choose_samples_label",
+        "label": "t:settings_schema.knr_cart_drawer.settings.choose_samples_label.label",
+        "default": "Choisir"
+      },
+      {
+        "type": "text",
+        "id": "knr_edit_samples_label",
+        "label": "t:settings_schema.knr_cart_drawer.settings.edit_samples_label.label",
+        "default": "Modifier"
+      }
+    ]
   }
 ]

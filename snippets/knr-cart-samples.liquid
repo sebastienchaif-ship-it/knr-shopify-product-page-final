@@ -1,0 +1,107 @@
+{%- comment -%}
+  Snippet: knr-cart-samples
+  Renders the samples summary block shown in the main cart drawer.
+  Usage: {% render 'knr-cart-samples' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign drawer_section_id = 'cart-drawer'
+  if section and section.id
+    assign drawer_section_id = section.id
+  endif
+
+  assign samples_collection = settings.knr_samples_collection
+
+  assign samples_threshold = settings.knr_samples_threshold | times: 100
+  assign eligible_total = 0
+
+  for item in cart.items
+    assign is_knr_sample = false
+    assign is_knr_gift = false
+
+    if item.properties._knr_sample == 'true' or item.properties._knr_sample == true
+      assign is_knr_sample = true
+    endif
+
+    if item.properties._knr_free_gift == 'true' or item.properties._knr_free_gift == true
+      assign is_knr_gift = true
+    endif
+
+    unless is_knr_sample or is_knr_gift
+      assign eligible_total = eligible_total | plus: item.final_line_price
+    endunless
+  endfor
+
+  assign samples_unlocked = false
+  if eligible_total >= samples_threshold
+    assign samples_unlocked = true
+  endif
+-%}
+
+<div
+  class="knr-cart-samples{% unless samples_unlocked %} is-hidden{% endunless %}"
+  data-knr-samples
+  data-section-id="{{ drawer_section_id }}"
+  data-enabled="{{ settings.knr_enable_gamified_cart | json }}"
+  data-cart-total-raw="{{ eligible_total }}"
+  data-threshold="{{ samples_threshold }}"
+  data-max-samples="{{ settings.knr_max_samples }}"
+  {% if samples_collection != blank %}
+    data-collection-id="{{ samples_collection.id }}"
+    data-collection-handle="{{ samples_collection.handle }}"
+  {% endif %}
+>
+  <div class="knr-cart-samples__content">
+    <div class="knr-cart-samples__summary" data-knr-samples-summary>
+      <p class="knr-cart-samples__title">
+        {{ 'knr_cart_drawer.samples.title' | t }}
+      </p>
+      <p class="knr-cart-samples__subtitle" data-knr-samples-status>
+        {{ 'knr_cart_drawer.samples.subtitle' | t: count: settings.knr_max_samples }}
+      </p>
+    </div>
+
+    <div class="knr-cart-samples__controls">
+      <div class="knr-cart-samples__slots" data-knr-selected-samples-list>
+        {%- assign selected_samples_count = 0 -%}
+
+        {%- for item in cart.items -%}
+          {%- if item.properties._knr_sample == 'true' or item.properties._knr_sample == true -%}
+            {%- if selected_samples_count < settings.knr_max_samples -%}
+              <span class="knr-cart-samples__slot is-filled">
+                {%- if item.image -%}
+                  <img
+                    src="{{ item.image | image_url: width: 80 }}"
+                    alt="{{ item.image.alt | default: item.product.title | escape }}"
+                    loading="lazy"
+                    width="32"
+                    height="32"
+                  >
+                {%- endif -%}
+              </span>
+              {%- assign selected_samples_count = selected_samples_count | plus: 1 -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- assign empty_slots = settings.knr_max_samples | minus: selected_samples_count -%}
+
+        {%- if empty_slots > 0 -%}
+          {%- for i in (1..empty_slots) -%}
+            <span class="knr-cart-samples__slot">+</span>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      <button
+        class="knr-cart-samples__action button button--secondary"
+        type="button"
+        data-knr-open-samples-panel
+        aria-controls="KnrCartSamplesPanel-{{ drawer_section_id }}"
+        aria-expanded="false"
+      >
+        <span data-knr-samples-action-label>{{ settings.knr_choose_samples_label }}</span>
+      </button>
+    </div>
+  </div>
+</div>

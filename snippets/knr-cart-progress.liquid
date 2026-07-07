@@ -1,0 +1,218 @@
+{%- comment -%}
+  Snippet: knr-cart-progress
+  Renders the gamified cart progress UI shell.
+  Usage: {% render 'knr-cart-progress' %}
+  Inline encoded icons used because Figma export access was unavailable.
+{%- endcomment -%}
+
+{%- liquid
+  assign drawer_section_id = 'cart-drawer'
+  if section and section.id
+    assign drawer_section_id = section.id
+  endif
+
+  assign free_shipping_threshold = settings.knr_free_shipping_threshold | times: 100
+  assign samples_threshold = settings.knr_samples_threshold | times: 100
+  assign free_gift_threshold = settings.knr_free_gift_threshold | times: 100
+
+  assign eligible_total = 0
+  for item in cart.items
+    assign is_knr_sample = false
+    assign is_knr_gift = false
+
+    if item.properties._knr_sample == 'true' or item.properties._knr_sample == true
+      assign is_knr_sample = true
+    endif
+
+    if item.properties._knr_free_gift == 'true' or item.properties._knr_free_gift == true
+      assign is_knr_gift = true
+    endif
+
+    unless is_knr_sample or is_knr_gift
+      assign eligible_total = eligible_total | plus: item.final_line_price
+    endunless
+  endfor
+
+  assign segment = 100.0 | divided_by: 3
+  assign progress_percent = 0
+
+  assign shipping_threshold = free_shipping_threshold
+  if shipping_threshold <= 0
+    assign shipping_threshold = 1
+  endif
+
+  assign samples_range = samples_threshold | minus: shipping_threshold
+  if samples_range <= 0
+    assign samples_range = 1
+  endif
+
+  assign gift_range = free_gift_threshold | minus: samples_threshold
+  if gift_range <= 0
+    assign gift_range = 1
+  endif
+
+  if eligible_total <= shipping_threshold
+    assign progress_percent = eligible_total | times: segment | divided_by: shipping_threshold
+  elsif eligible_total <= samples_threshold
+    assign segment_progress = eligible_total | minus: shipping_threshold | times: segment | divided_by: samples_range
+    assign progress_percent = segment | plus: segment_progress
+  elsif eligible_total <= free_gift_threshold
+    assign segment_progress = eligible_total | minus: samples_threshold | times: segment | divided_by: gift_range
+    assign progress_percent = segment | times: 2 | plus: segment_progress
+  else
+    assign progress_percent = 100
+  endif
+
+  if progress_percent > 100
+    assign progress_percent = 100
+  endif
+
+  assign remaining_shipping = free_shipping_threshold | minus: eligible_total
+  if remaining_shipping < 0
+    assign remaining_shipping = 0
+  endif
+  assign remaining_shipping_money = remaining_shipping | money_without_currency | append: ' €'
+  assign remaining_shipping_money_strong = '<strong>' | append: remaining_shipping_money | append: '</strong>'
+
+  assign remaining_samples = samples_threshold | minus: eligible_total
+  if remaining_samples < 0
+    assign remaining_samples = 0
+  endif
+  assign remaining_samples_money = remaining_samples | money_without_currency | append: ' €'
+  assign remaining_samples_money_strong = '<strong>' | append: remaining_samples_money | append: '</strong>'
+
+  assign remaining_gift = free_gift_threshold | minus: eligible_total
+  if remaining_gift < 0
+    assign remaining_gift = 0
+  endif
+  assign remaining_gift_money = remaining_gift | money_without_currency | append: ' €'
+  assign remaining_gift_money_strong = '<strong>' | append: remaining_gift_money | append: '</strong>'
+
+  assign progress_message = settings.knr_message_before_shipping | replace: '[amount]', remaining_shipping_money_strong
+  assign progress_message = progress_message | replace: '[gras]', '<strong>'
+  assign progress_message = progress_message | replace: '[/gras]', '</strong>'
+
+  if eligible_total >= free_shipping_threshold and eligible_total < samples_threshold
+    assign progress_message = settings.knr_message_before_samples | replace: '[amount]', remaining_samples_money_strong
+    assign progress_message = progress_message | replace: '[gras]', '<strong>'
+    assign progress_message = progress_message | replace: '[/gras]', '</strong>'
+  endif
+
+  if eligible_total >= samples_threshold and eligible_total < free_gift_threshold
+    assign progress_message = settings.knr_message_before_gift | replace: '[amount]', remaining_gift_money_strong
+    assign progress_message = progress_message | replace: '[gras]', '<strong>'
+    assign progress_message = progress_message | replace: '[/gras]', '</strong>'
+  endif
+
+  if eligible_total >= free_gift_threshold
+    assign progress_message = settings.knr_message_all_rewards
+    assign progress_message = progress_message | replace: '[gras]', '<strong>'
+    assign progress_message = progress_message | replace: '[/gras]', '</strong>'
+  endif
+-%}
+
+<div
+  class="knr-cart-progress"
+  data-knr-progress
+  data-section-id="{{ drawer_section_id }}"
+  data-enabled="{{ settings.knr_enable_gamified_cart | json }}"
+  data-cart-total-raw="{{ eligible_total | json }}"
+  data-free-shipping-threshold="{{ free_shipping_threshold }}"
+  data-samples-threshold="{{ samples_threshold }}"
+  data-free-gift-threshold="{{ free_gift_threshold }}"
+  data-max-samples="{{ settings.knr_max_samples }}"
+  data-message-before-shipping="{{ settings.knr_message_before_shipping | escape }}"
+  data-message-before-samples="{{ settings.knr_message_before_samples | escape }}"
+  data-message-before-gift="{{ settings.knr_message_before_gift | escape }}"
+  data-message-all-rewards="{{ settings.knr_message_all_rewards | escape }}"
+>
+  <div class="knr-cart-progress__header">
+    <p
+      class="knr-cart-progress__message"
+      data-knr-progress-message
+      data-default-message="{{ progress_message | strip_html | escape }}"
+      aria-live="polite"
+    >
+     {{ progress_message }}
+    </p>
+  </div>
+
+  <div class="knr-cart-progress__track">
+    <div
+      class="knr-cart-progress__bar"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ progress_percent }}"
+      data-knr-progress-bar
+    >
+      <span class="knr-cart-progress__fill" data-knr-progress-fill style="width: {{ progress_percent }}%;"></span>
+    </div>
+
+    <div class="knr-cart-progress__milestones" data-knr-progress-milestones>
+      <div
+        class="knr-cart-progress__milestone{% if eligible_total >= free_shipping_threshold %} is-unlocked{% endif %}"
+        data-knr-milestone
+        data-milestone-type="shipping"
+        data-threshold="{{ free_shipping_threshold }}"
+      >
+        <span class="knr-cart-progress__milestone-badge shipping" data-knr-milestone-badge>
+          <svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143 143" width="20" height="20">
+            <defs>
+              <image  width="117" height="94" id="img1" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHUAAABeCAMAAAAqsat7AAAAAXNSR0IB2cksfwAAAGlQTFRF9vj019nVmpuZTU5MLi4uAAAAHx8fe3x6a2xrEBAQqaqo5ujlbG1rXF1bDxAP5ujkuLq3ioyJXF1cPT49yMrGmZuYPj49ubq3enx6TU5NqKqnqquoLS4tHh8e19nWa2xqi4yKyMrHTE1MQMyMoQAAACN0Uk5TAAj///////////8A////AP////+I////////////CP//iP+D6juSAAAFpElEQVR4nO2a63LaOhCAJSMMwoBNQkLa5Mx5/6fqmc6clkyTknCpucR2tRIGW15LtoH8QjPtJI7lT1ppV6vdpSTTKDmpJZXfPIIotFOgNGLbiuCUQzv04xTkvsVxJe6e2vuoLh5zc9iqItWjG/VLzLdNaW7odEP4IenYsZLaByhPovZ7U6ZswdoNq2GBOlrCu/23k5Dqa6OF+H/4WoE6hhnG/dPmmbYbwAa/7NT72fmge6xrkTElk99iTRfn2sKEtBzxb22jwlv92dmgasF2NmpbTHV+PqiabBSbqSDg7uKc1J6YqLMxUzvxeQUsWtuqPJLqnUFV81TLwkrq2YxwLaplx12pV2pKNVviS1FHyR8D91JU8P7KfbfLUQlhbFnCrU2ldre3ffwxHi8xQdeljufJaGU5s4Ha5jvpu5HRblt8vS4VXre5Y0pzAudDcamz0cVTl6o8OzM21VdxiiocY52Xk6jKLzJjj1bCX7AkHS3NdKm/h+3YnG3qpQucDI4L3EBzrFjNIu6dcyHobsptoq82bMEO+85KCTq5fT5Sa57q/iYioENlWDcpTISOZ/JuwzZxU6oNi1BFH28DnijrzixUel+GZfTZgEWpgut2p6Lr8NlIncxsIhj8rkMVw+SAvftuonbMnjQ0fBuWUgl9msqxGqh3Vn81wYMK5VR1HfHeTOt6V34RuYN1TYIX9I8GqrSow9dm/nAPZlkGNVL9RFgMtxHVDDVSyb8/CHlsQrVAzVTKxFnfgGqDmqlkGDaxTVaohcpoA6odaqEO1vWpk7kVegGq9JvM0AtQvy5DG7RAzUdi+w2oJAi7ttCURh07OdPa+rjMXV2jDorBp0+gImfXJ1D92M3+ddfIStSmaq3JHr5Sr9Qr9Uq9Uj+LKj2AXoUEY6FjOzFNxEClrgchHhK3drwWmPIogvHS/luCgw/U9h+ta+eYvGW7uDrXcxeZ5LVz/91EzWdfvESb+7iN9UbaxNGCWR/IFRjSgjRYaWk1L5K5br4eLN3QkXz6+K0KtKfuszTmN0uV+FNRiFzzthDEhTgNCzNP5fj4tvsu+vlzFTthDxWwEspXNy9D4URSP6Lw1UISS+bKKLmd5xYW8l0kHhycSd+JwNF5sAqZdgHa2R781mAAUQiq7RmZxaMyEHC86su++WyscLztuU1Cvog15f0fmSf+QNzomZPbizApPhfy+2ea+Wg3KqaAZYDiySJjmcbNQQV2ONVk7G0E8HZK1UfTZYc7LXf0MAhs9pIoz6GhaVwIfuQ2zfAFVPqd7jvsI4ugR8Xv+7A2lgwNk5/DxnLMxdKH/SoAVcqfjOPlSr6FZCghmGBOXDotkFzhcVYvabCG7QO/SlMig0+E9ZaBmCZFCjUgXtMyJnI7UdHEQRN6SaWUhHUGFeYMJKkMmL90Du9hoSuQH4tMVLipYWsA549kKHPHW3Lp92ZTRRZlQ9PdbeRZoWHU++wG46uJ2uQHY03dqBeWUb1K5TEYtXUUIo0mq/12y9yj/faCxLiEQQMekFU7tt4UzwgOQ8KFoLZbMpSWskDdv4QNGWyHOeUPKvf4X+ExbAhkGhoVVASpdYDV8Y3RCFCR8c/CY9j8yHA16tdf2NjAeGIKlW0gpS/6ESENIKLoeqUaGGV9cJ43s9dUgJQKk4WpopqIvKedpqnxNFOl1dROU3niYrajUJX39KwdihLKO7aSJZXBy1ateQlAY8y4FKjSOjKeZhq8RO4itK/WpGqOd+mmU1V/uIyKFYjSBRAO3vbmldwubt5gWSoVXflMJmyCzvIVjI50M2kPPTOQukeFlX9qyZ3AV9UqvfxYnS5gsZWohhF+UGHVln5Mw+wr/rZieZnvbrIdOYtKOuI1nkGUpof52lAKgHzOjQ7VnE639EQuqyyl4znpC+s52NUso6O3C+Le/S/MrmGwfwGgjfRH1ENEjgAAAABJRU5ErkJggg=="/>
+            </defs>
+            <style>
+            </style>
+            <use id="Background" href="#img1" x="12" y="24"/>
+          </svg>           
+        </span>
+        <span class="knr-cart-progress__milestone-label" data-knr-milestone-label>
+          {{ 'knr_cart_drawer.progress.free_shipping_benefit' | t }}
+        </span>
+      </div>
+
+      <div
+        class="knr-cart-progress__milestone{% if eligible_total >= samples_threshold %} is-unlocked{% endif %}"
+        data-knr-milestone
+        data-milestone-type="samples"
+        data-threshold="{{ samples_threshold }}"
+        data-max-samples="{{ settings.knr_max_samples }}"
+      >
+        <span class="knr-cart-progress__milestone-badge samples" data-knr-milestone-badge>
+          <svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 137 140" width="20" height="20">
+            <defs>
+              <image  width="118" height="117" id="img2" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHYAAAB1CAMAAACs7eWNAAAAAXNSR0IB2cksfwAAAGlQTFRF9vj05ujlubq3i4yKXF1bLi4ue3x6enx6EBAQAAAAPj49mZuYHx8fTU5MqaqoioyJ19nWDxAPmpuZPT49a2xq19nVyMrGuLq3Hh8eTU5N5ujka2xrXF1cTE1MqauoLi8uiYuJx8nGLS4t6mBSGQAAACN0Uk5TAAD//////////////////wj/////CIj///8A////////kf97Wdg5AAADzklEQVR4nO2b/VObMBjHE6Alilqqh9t0u3P//181b/PUzaktBVqhLM8T3hJgcyfJ7W75/qJwtJ8+T97JN5QMi4II3cl3fX5v7ANpKV0HdMu2bF2OPD140/GrxzPpY5SNQbnmz9LlUYF/8v3x0+uwDmtZCjbMxrHORrpcNo9S9vPP2C7UdeUIyMlslBpvlUdTr/2euQpWsOGugrps734fZbxO59n8uWK7npxqGbvY4jVLwrs3ImtFq6XIWCHVzi6WvseftFgvbiaCooJjBOdBJ+AONsyh8rFEKaTJwN1Et1hBPXTeWqJDih5nMrfBCmqxG/rUBPIdidtgZ1DnlCY/pYI5b8juppSxl9CylBY/rc7XgEsk7GlKNGZYKNiTJp8CiwV7+k0rVZQvK59a7McH3lxvNVMJOUvqNCM2hKZ6pKPlyIpyXq22+xoLwWpPMQjSjOECFoJdFPqDrUZOCBewEKzmWlyrDpdWP8FAyYKQxecOVLTZl9wIVXRLvO1y7KcfVfUyoXcrzDLFWY+BNlsLpnZZSZHvrY1hIcvRNSWLneYxQNbJC/QRFIv2+N4YFubaNKE40KbGqFiV2CMlB3wo/GIQC9lNKQwLhroooas7HiZvQCdkZZDKeR67GV3B6ZXFWqzFWqzFWizxqecNvZ/TJt/xYgpzGyPLrlowU53TKDa4JqixhcVarMVarMVarMVarMVarMUOYOHtvcH3umK7IKIkKlOTVB7ug7/53xaaFmuxFmuxFvvvYMNiEZt8+UcvHo/uKWwfG9w1Rt8D7GguM+LGBrHgcEnF/m02Yr7UIR4m7Gh6M4NGBEI+34IVgKLtQqMrTJXA8Slc3Jq2DEi4PITvwmDh4tY8dBeV38SMwP/AVwO08ZuYEeQ4usbOcZkZq8tozboVfTKYmAx1VGDNghUXYBvPlnY1pjscgRqLmm7VwQoshmugMqOJE31oYry9umuMjxqFJk7haKmGeRgW8lxznwGDTmUIq7BofNRcm9GdW1n96kkN+lrPvmqkokO5Ng1R6a4Xa8szVOJ2D5PK91Uj/lQKN+C6brPZmTli7tleRzs6TahElSasmGfiJlP3V9XBjO4usTRPRn/48CGPN0Pl7kienkd70UW64c00ITveXJyU+RBL5kJ1VVAdeSCkdJbruMeORgE96+15frB6qb6+d0aivxhpwKQ/PlyOZ7/x7vcfZcmZehpkaA0UsIYm+4f/5hjSQf3PYR70j6AML72ixAngWxRL7W+PIfGpSlfQyxOWOwPMUSzoosjIXCmxaHyU8pUXl9GOlP6o1/oXBSm7SVrdy/QAAAAASUVORK5CYII="/>
+            </defs>
+            <style>
+            </style>
+            <use id="Background" href="#img2" x="9" y="13"/>
+          </svg>       
+        </span>
+        <span class="knr-cart-progress__milestone-label" data-knr-milestone-label>
+          {{ 'knr_cart_drawer.progress.samples_benefit' | t: count: settings.knr_max_samples }}
+        </span>
+      </div>
+
+      <div
+        class="knr-cart-progress__milestone{% if eligible_total >= free_gift_threshold %} is-unlocked{% endif %}"
+        data-knr-milestone
+        data-milestone-type="gift"
+        data-threshold="{{ free_gift_threshold }}"
+      >
+        <span class="knr-cart-progress__milestone-badge gift" data-knr-milestone-badge>
+          <svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 118" width="20" height="20">
+            <defs>
+              <image  width="150" height="142" id="img3" href="data:image/png;base64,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"/>
+            </defs>
+            <style>
+            </style>
+            <use id="Background" href="#img3" x="-17" y="-16"/>
+          </svg>
+        </span>
+        <span class="knr-cart-progress__milestone-label" data-knr-milestone-label>
+          {{ 'knr_cart_drawer.progress.free_gift_benefit' | t }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

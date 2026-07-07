@@ -1,0 +1,103 @@
+{%- comment -%}
+  Snippet: knr-cart-samples-panel
+  Renders the secondary samples selection panel for the cart drawer.
+  Usage: {% render 'knr-cart-samples-panel' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign drawer_section_id = 'cart-drawer'
+  if section and section.id
+    assign drawer_section_id = section.id
+  endif
+
+  assign samples_collection = settings.knr_samples_collection
+-%}
+
+<div
+  id="KnrCartSamplesPanel-{{ drawer_section_id }}"
+  class="knr-cart-samples-panel"
+  data-knr-samples-panel
+  data-section-id="{{ drawer_section_id }}"
+  data-enabled="{{ settings.knr_enable_gamified_cart | json }}"
+  data-threshold="{{ settings.knr_samples_threshold | times: 100 }}"
+  data-max-samples="{{ settings.knr_max_samples }}"
+  hidden
+>
+  <div class="knr-cart-samples-panel__header">
+    <button
+      type="button"
+      class="knr-cart-samples-panel__back"
+      data-knr-close-samples-panel
+      aria-controls="KnrCartSamplesPanel-{{ drawer_section_id }}"
+    >
+      {{- 'icon-prev.svg' | inline_asset_content -}}
+      {{ 'knr_cart_drawer.samples_panel.back_to_samples' | t }}
+    </button>
+
+    <p class="knr-cart-samples-panel__counter" data-knr-samples-panel-counter>
+      <span data-knr-selected-samples-count>0</span>/<span data-knr-selected-samples-max>
+        {{- settings.knr_max_samples -}}
+      </span>
+    </p>
+  </div>
+
+  <div
+    class="knr-cart-samples-panel__grid"
+    data-knr-samples-grid
+    {% if samples_collection != blank %}
+      data-collection-id="{{ samples_collection.id }}"
+      data-collection-handle="{{ samples_collection.handle }}"
+    {% endif %}
+  >
+    {%- if samples_collection != blank -%}
+      {%- for product in samples_collection.products limit: 12 -%}
+        <article
+          class="knr-cart-samples-panel__item"
+          data-knr-sample-card
+          data-product-id="{{ product.id }}"
+          data-product-handle="{{ product.handle }}"
+          data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+        >
+          <div class="knr-cart-samples-panel__media">
+            {%- if product.featured_image != blank -%}
+              <img
+                src="{{ product.featured_image | image_url: width: 320 }}"
+                alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                loading="lazy"
+                width="160"
+                height="{{ 160 | divided_by: product.featured_image.aspect_ratio | ceil }}"
+              >
+            {%- endif -%}
+          </div>
+
+          <div class="knr-cart-samples-panel__body">
+            <p class="knr-cart-samples-panel__title">{{ product.title }}</p>
+            <p class="knr-cart-samples-panel__subtitle">{{ 'knr_cart_drawer.samples_panel.volume_placeholder' | t }}</p>
+            <button
+              type="button"
+              class="knr-cart-samples-panel__button"
+              data-knr-sample-toggle
+              data-product-id="{{ product.id }}"
+              data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+            >
+              {{ 'knr_cart_drawer.samples_panel.add' | t }}
+            </button>
+          </div>
+        </article>
+      {%- endfor -%}
+    {%- else -%}
+      <div class="knr-cart-samples-panel__empty" data-knr-samples-empty-state>
+        {{ 'knr_cart_drawer.samples_panel.empty' | t }}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="knr-cart-samples-panel__footer">
+    <button type="button" class="knr-cart-samples-panel__validate" data-knr-close-samples-panel>
+      {{ 'knr_cart_drawer.samples_panel.validate' | t }}&nbsp; | &nbsp;<span data-knr-selected-samples-count>0</span
+      >/<span>
+        {{- settings.knr_max_samples -}}
+      </span>
+    </button>
+  </div>
+</div>

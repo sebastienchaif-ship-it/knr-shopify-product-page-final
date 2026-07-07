@@ -17,6 +17,8 @@ cart-items .title-wrapper-with-link {
 
 .cart-item__quantity-wrapper {
   display: flex;
+  margin-top: 1.3rem;
+  justify-content: space-between;
 }
 
 .cart-item__totals {
@@ -92,14 +94,18 @@ cart-items .title-wrapper-with-link {
 .cart-item__title {
   align-items: flex-start;
   display: flex;
-  font-size: calc(var(--font-heading-scale) * 1.5rem);
-  gap: 0.6rem;
-  line-height: calc(1 + 0.3 / max(1, var(--font-heading-scale)));
+  font-size: 1.2rem;
+  gap: 0;
+  line-height: 1.6rem;
+  font-weight: 500;
 }
 
 .cart-item__title .cart-item__name {
   flex: 0 1 auto;
   min-width: 0;
+  font-size: 1.2rem;
+  line-height: 1.6rem;
+  font-weight: 600;
 }
 
 .cart-item__disclosure {
@@ -576,7 +582,7 @@ cart-remove-button .icon-remove {
   }
 
   .cart-item__media {
-    width: 10rem;
+    width: 100%;
   }
 
   .cart-item__price-wrapper > *:only-child:not(.cart-item__discounted-prices) {

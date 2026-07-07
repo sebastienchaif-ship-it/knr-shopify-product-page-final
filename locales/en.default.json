@@ -325,6 +325,7 @@
       "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Duties included. Taxes, discounts and shipping calculated at checkout.",
       "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Taxes, discounts and <a href=\"{{ link }}\">shipping<\/a> calculated at checkout.",
       "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxes, discounts and shipping calculated at checkout.",
+      "remove": "Remove",
       "headings": {
         "product": "Product",
         "price": "Price",
@@ -556,5 +557,27 @@
     "benefits_title": "Benefits",
     "key_ingredients_title": "Key ingredients",
     "skin_types_title": "Suitable for skin types"
+  },
+  "knr_cart_drawer": {
+    "progress": {
+      "free_shipping_benefit": "Free shipping",
+      "samples_benefit": "{{ count }} samples",
+      "free_gift_benefit": "Free gift"
+    },
+    "samples": {
+      "title": "Choose your free samples",
+      "subtitle": "{{ count }} free samples."
+    },
+    "gift": {
+      "remove": "Remove"
+    },
+    "samples_panel": {
+      "back_to_samples": "Samples",
+      "volume_placeholder": "1 ml",
+      "add": "Add",
+      "validate": "Validate your choice",
+      "back": "Back",
+      "empty": "No samples available."
+    }
   }
 }

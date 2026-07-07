@@ -31,7 +31,7 @@
       <details class="knr-product-accordion" open>
         <summary class="knr-product-accordion__summary">
           <span>{{ 'knr_product_accordions.detailed_description_title' | t }}</span>
-          <span class="knr-product-accordion__icon">⌄</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
         </summary>
         <div class="knr-product-accordion__content">
           {{ detailed_description | metafield_tag }}
@@ -43,7 +43,7 @@
       <details class="knr-product-accordion">
         <summary class="knr-product-accordion__summary">
           <span>{{ 'knr_product_accordions.benefits_title' | t }}</span>
-          <span class="knr-product-accordion__icon">⌄</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
         </summary>
         <div class="knr-product-accordion__content">
           {{ benefits | metafield_tag }}
@@ -55,7 +55,7 @@
       <details class="knr-product-accordion">
         <summary class="knr-product-accordion__summary">
           <span>{{ 'knr_product_accordions.key_ingredients_title' | t }}</span>
-          <span class="knr-product-accordion__icon">⌄</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
         </summary>
         <div class="knr-product-accordion__content">
           {{ key_ingredients | metafield_tag }}
@@ -67,7 +67,7 @@
       <details class="knr-product-accordion">
         <summary class="knr-product-accordion__summary">
           <span>{{ 'knr_product_accordions.skin_types_title' | t }}</span>
-          <span class="knr-product-accordion__icon">⌄</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
         </summary>
         <div class="knr-product-accordion__content">
           {{ skin_types | metafield_tag }}

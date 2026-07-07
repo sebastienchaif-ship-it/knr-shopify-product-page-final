@@ -1,0 +1,89 @@
+{%- comment -%}
+  Snippet: knr-cart-free-gift
+  Renders the free gift block for the cart drawer.
+  Usage: {% render 'knr-cart-free-gift' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign drawer_section_id = 'cart-drawer'
+  if section and section.id
+    assign drawer_section_id = section.id
+  endif
+
+  assign free_gift_product = settings.knr_free_gift_product
+  assign gift_threshold = settings.knr_free_gift_threshold | times: 100
+
+  if free_gift_product != blank
+    assign gift_variant = free_gift_product.selected_or_first_available_variant
+    assign rating_label = free_gift_product.metafields.knr.rating_label.value
+  endif
+
+  assign eligible_total = 0
+
+  for item in cart.items
+    assign is_knr_sample = false
+    assign is_knr_gift = false
+
+    if item.properties._knr_sample == 'true' or item.properties._knr_sample == true
+      assign is_knr_sample = true
+    endif
+
+    if item.properties._knr_free_gift == 'true' or item.properties._knr_free_gift == true
+      assign is_knr_gift = true
+    endif
+
+    unless is_knr_sample or is_knr_gift
+      assign eligible_total = eligible_total | plus: item.final_line_price
+    endunless
+  endfor
+
+-%}
+
+{%- if free_gift_product != blank -%}
+  <div
+    class="knr-cart-free-gift"
+    {% if eligible_total < gift_threshold %}
+      hidden
+    {% endif %}
+    data-knr-gift
+    data-section-id="{{ drawer_section_id }}"
+    data-enabled="{{ settings.knr_enable_gamified_cart | json }}"
+    data-cart-total-raw="{{ eligible_total }}"
+    data-threshold="{{ gift_threshold }}"
+    data-product-id="{{ free_gift_product.id }}"
+    data-product-handle="{{ free_gift_product.handle }}"
+    data-variant-id="{{ gift_variant.id }}"
+  >
+    <div class="knr-cart-free-gift__card" data-knr-gift-card>
+      <div class="knr-cart-free-gift__media">
+        {%- if free_gift_product.featured_image != blank -%}
+          <img
+            src="{{ free_gift_product.featured_image | image_url: width: 320 }}"
+            alt="{{ free_gift_product.featured_image.alt | default: free_gift_product.title | escape }}"
+            loading="lazy"
+            width="160"
+            height="{{ 160 | divided_by: free_gift_product.featured_image.aspect_ratio | ceil }}"
+          >
+        {%- endif -%}
+      </div>
+
+      <div class="knr-cart-free-gift__content">
+        {%- if rating_label != blank -%}
+          <p class="knr-cart-free-gift__rating">
+            {{ rating_label }}
+          </p>
+        {%- endif -%}
+        <p class="knr-cart-free-gift__message" data-knr-gift-message>
+          {{ settings.knr_message_gift_unlocked }}
+        </p>
+        <p class="knr-cart-free-gift__badge">{{ free_gift_product.title }}</p>
+        {%- unless gift_variant.title == 'Default Title' -%}
+          <p class="knr-cart-free-gift__variant">
+            {{ gift_variant.title }}
+          </p>
+        {%- endunless -%}
+        <button type="button" class="knr-cart-free-gift__remove" data-knr-remove-gift>{{ 'knr_cart_drawer.gift.remove' | t }}</button>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

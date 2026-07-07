@@ -264,6 +264,65 @@
         }
       }
     },
+    "knr_cart_drawer": {
+      "name": "Panier coulissant gamifié",
+      "settings": {
+        "enable_gamified_cart": {
+          "label": "Activer le panier coulissant gamifié"
+        },
+        "header_rewards": {
+          "content": "Configuration des avantages"
+        },
+        "free_shipping_threshold": {
+          "label": "Seuil livraison offerte (€)"
+        },
+        "samples_threshold": {
+          "label": "Seuil échantillons (€)"
+        },
+        "free_gift_threshold": {
+          "label": "Seuil produit offert (€)"
+        },
+        "max_samples": {
+          "label": "Nombre maximum d'échantillons"
+        },
+        "samples_collection": {
+          "label": "Collection des échantillons"
+        },
+        "free_gift_product": {
+          "label": "Produit offert"
+        },
+        "header_messages": {
+          "content": "Messages dynamiques"
+        },
+        "message_before_shipping": {
+          "label": "Message avant livraison offerte"
+        },
+        "message_shipping_unlocked": {
+          "label": "Message livraison débloquée"
+        },
+        "message_before_samples": {
+          "label": "Message avant les échantillons débloqués"
+        },
+        "message_before_gift": {
+          "label": "Message avant produit offert"
+        },
+        "message_gift_unlocked": {
+          "label": "Message produit offert"
+        },
+        "message_all_rewards": {
+          "label": "Message tous les cadeaux"
+        },
+        "header_buttons": {
+          "content": "Boutons"
+        },
+        "choose_samples_label": {
+          "label": "Texte bouton Choisir"
+        },
+        "edit_samples_label": {
+          "label": "Texte bouton Modifier"
+        }
+      }
+    },
     "cards": {
       "name": "Cartes de produit",
       "settings": {

@@ -318,7 +318,8 @@
       "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Frais de douane inclus. Taxes, réductions et <a href=\"{{ link }}\">frais d’expédition<\/a> calculés à l’étape du paiement.",
       "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Frais de douane inclus. Taxes, réductions et frais d’expédition calculés à l’étape du paiement.",
       "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Taxes, réductions et <a href=\"{{ link }}\">frais d’expédition<\/a> calculés à l’étape du paiement.",
-      "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxes, réductions et frais d’expédition calculés à l’étape du paiement."
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxes, réductions et frais d’expédition calculés à l’étape du paiement.",
+      "remove": "Supprimer"
     },
     "product": {
       "blocks": {
@@ -568,5 +569,27 @@
     "benefits_title": "Bienfaits",
     "key_ingredients_title": "Ingrédients clés",
     "skin_types_title": "Adapté aux peaux"
+  },
+  "knr_cart_drawer": {
+    "progress": {
+      "free_shipping_benefit": "Livraison offerte",
+      "samples_benefit": "{{ count }} échantillons",
+      "free_gift_benefit": "Produit offert"
+    },
+    "samples": {
+      "title": "Choisissez vos échantillons offerts",
+      "subtitle": "{{ count }} échantillons offerts."
+    },
+    "gift": {
+      "remove": "Supprimer"
+    },
+    "samples_panel": {
+      "back_to_samples": "Échantillons",
+      "volume_placeholder": "1 ml",
+      "add": "Ajouter",
+      "validate": "Valider votre choix",
+      "back": "← Retour",
+      "empty": "Aucun échantillon disponible."
+    }
   }
 }
